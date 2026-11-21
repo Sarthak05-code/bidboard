@@ -51,11 +51,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif (!preg_match("/^\p{L}/u", $title)) {
         $error =
             "Task title must start with a letter (cannot start with numbers or symbols).";
-    } elseif (mb_strlen($title) < 10) {
+    } elseif (char_len($title) < 10) {
         $error = "Task title must be at least 10 characters long.";
     } elseif ($title_letter_count < 6) {
         $error = "Task title must contain at least 6 letters.";
-    } elseif (mb_strlen($description) < 30) {
+    } elseif (char_len($description) < 30) {
         $error = "Description must be at least 30 characters long.";
     } elseif ($desc_letter_count < 20) {
         $error =

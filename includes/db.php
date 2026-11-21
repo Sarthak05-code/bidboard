@@ -232,5 +232,12 @@ function get_deadline_info($deadline): array
     ];
 }
 
+function char_len(string $s): int
+{
+    return function_exists("mb_strlen")
+        ? mb_strlen($s, "UTF-8")
+        : (int) preg_match_all("/./us", $s);
+}
+
 
 ?>
