@@ -91,6 +91,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             _ => "badge-pending",
         };
 
+        let price_clean: f64 = bid.proposed_price.replace(",", "").parse().unwrap_or(0.0);
+        let formatted_price = format_nepali_number(price_clean);
+
         rows_html.push_str(&format!(
             "<tr>
                 <td style='font-weight:600;'>{}</td>
@@ -101,7 +104,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             </tr>",
             escape_html(&bid.task_title),
             escape_html(&bid.client_name),
-            escape_html(&bid.proposed_price),
+            formatted_price,
             badge_class,
             escape_html(&status),
             escape_html(&bid.submitted_at)
