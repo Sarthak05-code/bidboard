@@ -133,6 +133,22 @@ require_once "includes/header.php";
             <p>Browse available projects and submit your bid — no account needed.</p>
         </div>
 
+        <div id="guide-banner" class="alert alert-info" style="display:none; justify-content:space-between; align-items:center; gap:1rem;">
+                    <span>New here? <a href="/bidboard/guide.php">Read the 1-minute guide</a> to see how BidBoard works.</span>
+                    <button type="button" id="guide-dismiss" class="btn btn-ghost btn-sm">Got it</button>
+                </div>
+                <script>
+                try {
+                    if (!localStorage.getItem("bidboard_guide_seen")) {
+                        document.getElementById("guide-banner").style.display = "flex";
+                    }
+                    document.getElementById("guide-dismiss").addEventListener("click", function () {
+                        try { localStorage.setItem("bidboard_guide_seen", "1"); } catch (e) {}
+                        document.getElementById("guide-banner").style.display = "none";
+                    });
+                } catch (e) {}
+                </script>
+
         <!-- Search and filter bar -->
         <form id="task-filter-form" method="GET" action="" class="filter-bar">
             <input

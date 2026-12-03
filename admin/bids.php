@@ -213,7 +213,7 @@ require_once "../includes/header.php";
                                             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(
                                                 $_SESSION["csrf_token"],
                                             ) ?>">
-                                            <button type="submit">Delete</button>
+                                            <button class="btn btn-danger " type="submit">Delete</button>
                                         </form>
                                     </td>
                                 </tr>

@@ -68,6 +68,7 @@ $nav_context = $nav_context ?? "public";
             <ul class="navbar-links">
                 <?php if ($nav_context === "public"): ?>
                     <li><a href="/bidboard/index.php">Browse Tasks</a></li>
+                    <li><a href="/bidboard/guide.php">Guide</a></li>
                     <li><a href="/bidboard/auth/client_login.php">Client Login</a></li>
                     <li><a href="/bidboard/auth/admin_login.php" class="text-muted text-sm">Admin</a></li>
                     <li><a href="/bidboard/bid_status.php">My Bids</a></li>
@@ -75,6 +76,7 @@ $nav_context = $nav_context ?? "public";
                 <?php elseif ($nav_context === "client"): ?>
                     <li><a href="/bidboard/client/dashboard.php">Dashboard</a></li>
                     <li><a href="/bidboard/client/post_task.php">Post Task</a></li>
+                    <li><a href="/bidboard/guide.php">Guide</a></li>
                     <li>
                         <a href="/bidboard/client/edit_profile.php" class="nav-profile-link">
                             <?= htmlspecialchars(
