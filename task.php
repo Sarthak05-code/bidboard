@@ -93,7 +93,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && $task["status"] === "open") {
                 $success =
                     "Your bid was submitted successfully! The client will review it.";
             } else {
-                $error = "Something went wrong. Please try again.";
+                if ($ins->errno === 1062) {
+                    $error = "You have already submitted a bid on this task.";
+                } else {
+                    $error = "Something went wrong. Please try again.";
+                }
             }
             $ins->close();
         }
@@ -467,11 +471,27 @@ if (pitchInput) {
         // Update counter display
         pitchCounter.textContent = `${charCount} chars | ${letterCount} letters`;
 
-        // Hide top PHP alert box if user resumes editing pitch
-        const phpAlert = document.querySelector('.alert-error');
-        if (phpAlert) {
-            phpAlert.style.display = 'none';
-        }
+        // Automatically hide PHP alert messages after 5 seconds
+        const alerts = document.querySelectorAll('.alert');
+
+        alerts.forEach((alert) => {
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        });
+
+        /*
+            NOTE -> Obsolete code, maybe needed in the future hence commented out.
+        */
+        // Automatically hide PHP error messages after 5 seconds
+        // const phpAlert = document.querySelector('.alert-error');
+
+        // if (phpAlert) {
+        //     setTimeout(() => {
+        //         phpAlert.style.display = 'none';
+        //     }, 5000);
+        // }
+
 
         // Validation logic
         if (trimmedValue.length === 0) {

@@ -1,6 +1,7 @@
 use headless_chrome::types::PrintToPdfOptions;
 use headless_chrome::{Browser, LaunchOptions};
 use serde::Deserialize;
+
 use std::env;
 use std::fs;
 use std::path::Path;
@@ -27,6 +28,35 @@ fn escape_html(s: &str) -> String {
         .replace('>', "&gt;")
         .replace('"', "&quot;")
         .replace('\'', "&#39;")
+}
+
+fn format_nepali_number(value: f64) -> String {
+    let formatted = format!("{:.2}", value);
+
+    let parts: Vec<&str> = formatted.split('.').collect();
+    let integer_part = parts[0];
+    let decimal_part = parts[1];
+
+    let chars: Vec<char> = integer_part.chars().collect();
+    let len = chars.len();
+
+    if len <= 3 {
+        return formatted;
+    }
+
+    let last_three: String = chars[len - 3..].iter().collect();
+    let remaining: String = chars[..len - 3].iter().collect();
+
+    let mut grouped = String::new();
+
+    for (i, ch) in remaining.chars().enumerate() {
+        if i > 0 && (remaining.len() - i) % 2 == 0 {
+            grouped.push(',');
+        }
+        grouped.push(ch);
+    }
+
+    format!("{},{last_three}.{}", grouped, decimal_part)
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -90,7 +120,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let final_html = template_str
         .replace("{{EMAIL}}", &escape_html(&payload.email))
         .replace("{{TOTAL_BIDS}}", &payload.bids.len().to_string())
-        .replace("{{TOTAL_VALUE}}", &format!("{:.2}", accepted_val))
+        .replace("{{TOTAL_VALUE}}", &format_nepali_number(accepted_val))
         .replace("{{ROWS}}", &rows_html);
 
     // Save temporary HTML file
